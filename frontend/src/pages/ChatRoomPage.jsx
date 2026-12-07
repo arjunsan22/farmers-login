@@ -36,7 +36,11 @@ export const ChatRoomPage = () => {
   }, [chatId]);
 
   useEffect(() => {
-    const socket = io('/', { withCredentials: true });
+    const apiBase = import.meta.env.VITE_API_URL || '';
+    const socketUrl =
+      import.meta.env.VITE_SOCKET_URL ||
+      (apiBase.startsWith('http') ? apiBase.replace(/\/api\/?$/, '') : '/');
+    const socket = io(socketUrl, { withCredentials: true });
     socketRef.current = socket;
 
     socket.on('connect', () => {

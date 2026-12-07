@@ -1,9 +1,18 @@
+const apiBase = import.meta.env.VITE_API_URL || '';
+const BACKEND_ORIGIN = apiBase.startsWith('http') ? apiBase.replace(/\/api\/?$/, '') : '';
+
 export const resolveMediaUrl = (value, legacyFolder = 'product-images', fallback = '/images/ban1.png') => {
   if (!value) return fallback;
-  if (value.startsWith('http://') || value.startsWith('https://') || value.startsWith('/')) {
+  if (value.startsWith('http://') || value.startsWith('https://')) {
     return value;
   }
-  return `/uploads/${legacyFolder}/${value}`;
+  if (value.startsWith('/uploads/')) {
+    return `${BACKEND_ORIGIN}${value}`;
+  }
+  if (value.startsWith('/')) {
+    return value;
+  }
+  return `${BACKEND_ORIGIN}/uploads/${legacyFolder}/${value}`;
 };
 
 export const resolveProductImage = (images) => {

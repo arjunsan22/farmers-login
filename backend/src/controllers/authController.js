@@ -322,7 +322,9 @@ const login = asyncHandler(async (req, res) => {
 });
 
 const googleCallback = asyncHandler(async (req, res) => {
-  const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+  const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:5173")
+    .split(",")[0]
+    .trim();
   if (!req.user) {
     return res.redirect(`${frontendUrl}/login?error=google_auth_failed`);
   }

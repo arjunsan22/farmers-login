@@ -61,7 +61,9 @@ router.get(
 );
 
 router.get('/google/callback', (req, res, next) => {
-  const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+  const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:5173')
+    .split(',')[0]
+    .trim();
   passport.authenticate('google', { session: false }, (err, user, info) => {
     if (err) {
       console.error('Google callback error:', err);
